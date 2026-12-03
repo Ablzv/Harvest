@@ -205,7 +205,9 @@ const uz = {
     partner: "Hamkorlik",
     address: "Amir Temur ko'chasi, Toshkent",
     rights: "© 2026 Harvest. Barcha huquqlar himoyalangan.",
-    status: "Demo ilova keyingi bosqichda · Ishlab chiqilmoqda",
+    demo: "Demo ilova",
+    portfolio: "Portfolio",
+    status: "Demo ilova · Ishlab chiqilmoqda",
   },
   modal: {
     eyebrow: "Erta kirish · demo",
@@ -225,9 +227,10 @@ const uz = {
   },
 };
 
-export type Dict = typeof uz;
+export type BaseDict = typeof uz;
+export type Dict = BaseDict;
 
-const ru: Dict = {
+const ru: BaseDict = {
   meta: {
     title: "Harvest — с поля на кухню за 6 часов",
     description:
@@ -423,7 +426,9 @@ const ru: Dict = {
     partner: "Сотрудничество",
     address: "улица Амира Темура, Ташкент",
     rights: "© 2026 Harvest. Все права защищены.",
-    status: "Демо — на следующем этапе · В разработке",
+    demo: "Демо-приложение",
+    portfolio: "Портфолио",
+    status: "Демо-приложение · В разработке",
   },
   modal: {
     eyebrow: "Ранний доступ · демо",
@@ -443,7 +448,7 @@ const ru: Dict = {
   },
 };
 
-const en: Dict = {
+const en: BaseDict = {
   meta: {
     title: "Harvest — from the field to the kitchen, in 6 hours",
     description:
@@ -639,7 +644,9 @@ const en: Dict = {
     partner: "Partnerships",
     address: "Amir Temur Avenue, Tashkent",
     rights: "© 2026 Harvest. All rights reserved.",
-    status: "Demo coming next · In development",
+    demo: "Demo app",
+    portfolio: "Portfolio",
+    status: "Demo app · In development",
   },
   modal: {
     eyebrow: "Early access · demo",
@@ -659,4 +666,8 @@ const en: Dict = {
   },
 };
 
-export const DICT: Record<Lang, Dict> = { uz, ru, en };
+export const DICT: Record<Lang, Dict> = {
+  uz,
+  ru,
+  en,
+};

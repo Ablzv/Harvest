@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import Lenis from "lenis";
 import Nav from "./components/Nav";
 import Hero from "./components/Hero";
@@ -10,7 +10,6 @@ import FarmMap from "./components/FarmMap";
 import Stats from "./components/Stats";
 import Cta from "./components/Cta";
 import Footer from "./components/Footer";
-import DemoModal from "./components/DemoModal";
 import Cursor from "./components/Cursor";
 import { prefersReducedMotion, useRevealAll } from "./lib/hooks";
 import { SettingsProvider } from "./lib/settings";
@@ -24,7 +23,6 @@ export default function App() {
 }
 
 function Landing() {
-  const [demoOpen, setDemoOpen] = useState(false);
   const lenisRef = useRef<Lenis | null>(null);
 
   useRevealAll();
@@ -49,37 +47,23 @@ function Landing() {
     };
   }, []);
 
-  useEffect(() => {
-    const lenis = lenisRef.current;
-    if (!lenis) return;
-    if (demoOpen) {
-      lenis.stop();
-    } else {
-      lenis.start();
-    }
-  }, [demoOpen]);
-
-  const openDemo = useCallback(() => setDemoOpen(true), []);
-  const closeDemo = useCallback(() => setDemoOpen(false), []);
-
   return (
     <>
       <Cursor />
-      <Nav onDemo={openDemo} />
+      <Nav />
 
       <main>
-        <Hero onDemo={openDemo} />
+        <Hero />
         <Ticker />
         <Story />
         <HowItWorks />
-        <Market onDemo={openDemo} />
-        <FarmMap onDemo={openDemo} />
+        <Market />
+        <FarmMap />
         <Stats />
-        <Cta onDemo={openDemo} />
+        <Cta />
       </main>
 
       <Footer />
-      <DemoModal open={demoOpen} onClose={closeDemo} />
     </>
   );
 }

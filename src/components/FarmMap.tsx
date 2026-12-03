@@ -3,12 +3,9 @@ import { FARMS, KITCHEN_POINT } from "../lib/data";
 import type { FarmId } from "../lib/data";
 import { revealDelay } from "../lib/hooks";
 import { useSettings } from "../lib/settings";
+import DemoLink from "./DemoLink";
 
-type FarmMapProps = {
-  onDemo: () => void;
-};
-
-export default function FarmMap({ onDemo }: FarmMapProps) {
+export default function FarmMap() {
   const { dict } = useSettings();
   const [selectedId, setSelectedId] = useState<FarmId>(FARMS[0].id);
   const selected = FARMS.find((farm) => farm.id === selectedId) ?? FARMS[0];
@@ -197,12 +194,12 @@ export default function FarmMap({ onDemo }: FarmMapProps) {
 
           <p className="farm-note">{selectedInfo.note}</p>
 
-          <button type="button" className="btn btn-primary btn-sm farm-btn" onClick={onDemo}>
+          <DemoLink className="btn btn-primary btn-sm farm-btn">
             {map.order}
             <span className="btn-arrow" aria-hidden="true">
               ↗
             </span>
-          </button>
+          </DemoLink>
 
           <p className="farm-foot">
             {map.stockLabel}: {selectedInfo.stock}

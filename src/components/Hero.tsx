@@ -3,12 +3,9 @@ import { createHeroScene } from "../three/heroScene";
 import type { HeroHandle } from "../three/heroScene";
 import { revealDelay } from "../lib/hooks";
 import { useSettings } from "../lib/settings";
+import DemoLink from "./DemoLink";
 
-type HeroProps = {
-  onDemo: () => void;
-};
-
-export default function Hero({ onDemo }: HeroProps) {
+export default function Hero() {
   const { dict, lang, theme } = useSettings();
   const sectionRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -96,12 +93,12 @@ export default function Hero({ onDemo }: HeroProps) {
           </p>
 
           <div className="hero-actions" data-reveal style={revealDelay(220)}>
-            <button type="button" className="btn btn-primary" onClick={onDemo}>
+            <DemoLink className="btn btn-primary">
               {dict.hero.primary}
               <span className="btn-arrow" aria-hidden="true">
                 ↗
               </span>
-            </button>
+            </DemoLink>
             <a className="btn btn-ghost" href="#qanday">
               {dict.hero.secondary}
               <span className="btn-arrow" aria-hidden="true">

@@ -1,11 +1,9 @@
 import { revealDelay } from "../lib/hooks";
 import { useSettings } from "../lib/settings";
+import { EMAIL } from "../lib/links";
+import DemoLink from "./DemoLink";
 
-type CtaProps = {
-  onDemo: () => void;
-};
-
-export default function Cta({ onDemo }: CtaProps) {
+export default function Cta() {
   const { dict } = useSettings();
   const cta = dict.cta;
 
@@ -23,14 +21,14 @@ export default function Cta({ onDemo }: CtaProps) {
             {cta.sub}
           </p>
           <div className="cta-actions" data-reveal style={revealDelay(200)}>
-            <button type="button" className="btn btn-primary" onClick={onDemo}>
+            <DemoLink className="btn btn-primary">
               {cta.primary}
               <span className="btn-arrow" aria-hidden="true">
                 ↗
               </span>
-            </button>
-            <a className="btn btn-ghost" href="mailto:hello@harvest.uz?subject=Harvest">
-              hello@harvest.uz
+            </DemoLink>
+            <a className="btn btn-ghost" href={`mailto:${EMAIL}?subject=Harvest`}>
+              {EMAIL}
             </a>
           </div>
           <p className="cta-note" data-reveal style={revealDelay(260)}>

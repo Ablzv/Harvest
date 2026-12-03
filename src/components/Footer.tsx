@@ -1,4 +1,14 @@
 import { useSettings } from "../lib/settings";
+import {
+  EMAIL,
+  GITHUB_URL,
+  PHONE_DISPLAY,
+  PHONE_HREF,
+  PORTFOLIO_URL,
+  TELEGRAM_URL,
+  demoHref,
+  isDemoExternal,
+} from "../lib/links";
 
 export default function Footer() {
   const { dict } = useSettings();
@@ -42,15 +52,29 @@ export default function Footer() {
           <nav className="footer-col" aria-label={dict.a11y.footerCompany}>
             <h4>{footer.company}</h4>
             <a href="#muammo">{footer.why}</a>
-            <a href="mailto:hello@harvest.uz">{footer.contact}</a>
-            <a href="mailto:hello@harvest.uz?subject=Harvest%20hamkorlik">{footer.partner}</a>
+            <a href={`mailto:${EMAIL}`}>{footer.contact}</a>
+            <a href={`mailto:${EMAIL}?subject=Harvest%20hamkorlik`}>{footer.partner}</a>
+            <a
+              href={demoHref}
+              {...(isDemoExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+            >
+              {footer.demo}
+            </a>
+            <a href={PORTFOLIO_URL} target="_blank" rel="noopener noreferrer">
+              {footer.portfolio}
+            </a>
           </nav>
 
           <div className="footer-col">
             <h4>{footer.contactTitle}</h4>
-            <a href="mailto:hello@harvest.uz">hello@harvest.uz</a>
-            <span>+998 71 200 00 00</span>
-            <span>{footer.address}</span>
+            <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+            <a href={PHONE_HREF}>{PHONE_DISPLAY}</a>
+            <a href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer">
+              Telegram · @ablazov1
+            </a>
+            <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
+              GitHub · Ablzv
+            </a>
           </div>
         </div>
 

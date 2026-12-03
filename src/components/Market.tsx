@@ -2,12 +2,9 @@ import { useEffect, useState } from "react";
 import { MARKET_ROWS, SPOTLIGHT, formatNumber } from "../lib/data";
 import { prefersReducedMotion, revealDelay } from "../lib/hooks";
 import { useSettings } from "../lib/settings";
+import DemoLink from "./DemoLink";
 
-type MarketProps = {
-  onDemo: () => void;
-};
-
-export default function Market({ onDemo }: MarketProps) {
+export default function Market() {
   const { dict } = useSettings();
   const [tick, setTick] = useState(0);
 
@@ -73,12 +70,12 @@ export default function Market({ onDemo }: MarketProps) {
               {dict.market.kgAvailable} · {spotlight.distance} km ·{" "}
               {dict.market.deadline}
             </p>
-            <button type="button" className="btn btn-primary btn-sm" onClick={onDemo}>
+            <DemoLink className="btn btn-primary btn-sm">
               {dict.market.order}
               <span className="btn-arrow" aria-hidden="true">
                 ↗
               </span>
-            </button>
+            </DemoLink>
           </div>
         </article>
 
