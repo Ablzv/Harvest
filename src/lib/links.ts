@@ -3,11 +3,10 @@ export const SITE_URL = "https://harvest-theta-fawn.vercel.app";
 
 /**
  * Demo ilova manzili.
- * Demo Vercelga joylangach shu yerga yozing (masalan,
- * "https://harvest-demo.vercel.app"). Bo'sh bo'lsa, demo
+ * Demo Vercelga joylandi. Bo'sh bo'lsa, demo
  * tugmalari sahifadagi "Erta kirish" bo'limiga olib boradi.
  */
-export const DEMO_URL = "";
+export const DEMO_URL = "https://harvest-demoapp.vercel.app";
 
 /** Shaxsiy portfolio manzili (footer'da). */
 export const PORTFOLIO_URL = "https://doniyorcoder.vercel.app";
