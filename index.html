@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Harvest — Daladan oshxonaga, 6 soatda</title>
+    <meta
+      name="description"
+      content="Harvest — restoran, oshxona va do'konlarni o'z shahridagi fermerlar bilan bog'laydigan B2B bozor. Ertalab uzilgan hosil, aniq narx, 6 soatda yetkazish."
+    />
+    <meta name="theme-color" content="#060907" />
+    <meta property="og:title" content="Harvest — Daladan oshxonaga, 6 soatda" />
+    <meta
+      property="og:description"
+      content="Fermer va restoran o'rtasidagi masofani qisqartiradigan B2B bozor. Jonli narxlar, yaqin fermerlar, 6 soatda yetkazish."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600;700&display=swap"
+    />
+    <script>
+      (function () {
+        try {
+          var theme = localStorage.getItem("harvest:theme");
+          if (theme !== "dark" && theme !== "light") {
+            theme = window.matchMedia("(prefers-color-scheme: light)").matches
+              ? "light"
+              : "dark";
+          }
+          var lang = localStorage.getItem("harvest:lang");
+          if (lang !== "uz" && lang !== "ru" && lang !== "en") {
+            lang = "uz";
+          }
+          document.documentElement.dataset.theme = theme;
+          document.documentElement.dataset.lang = lang;
+          document.documentElement.lang = lang;
+          document.documentElement.style.colorScheme = theme;
+        } catch (error) {
+          document.documentElement.dataset.theme = "dark";
+          document.documentElement.dataset.lang = "uz";
+        }
+      })();
+    </script>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23060907'/%3E%3Cpath d='M12 4.5c4 2 5.8 5 5.8 8.2 0 3.5-2.7 6.5-5.8 7.8-3.1-1.3-5.8-4.3-5.8-7.8C6.2 9.5 8 6.5 12 4.5Z' fill='%23C6F24E'/%3E%3Cpath d='M12 6.2v12' stroke='%23060907' stroke-width='1.1' stroke-linecap='round'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
