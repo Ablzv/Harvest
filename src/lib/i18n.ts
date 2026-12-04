@@ -1,13 +1,9 @@
 import type { FarmId, ProduceId } from "./data";
 
-export type Lang = "uz" | "ru" | "en";
+/** `uz`/`ru`/`en` qo'lda yozilgan; qolgan tillar avtomatik tarjima qilinadi. */
+export type Lang = "uz" | "ru" | "en" | (string & {});
+export type CuratedLang = "uz" | "ru" | "en";
 export type Theme = "dark" | "light";
-
-export const LANGS: { id: Lang; label: string; name: string }[] = [
-  { id: "uz", label: "UZ", name: "O'zbekcha" },
-  { id: "ru", label: "RU", name: "Русский" },
-  { id: "en", label: "EN", name: "English" },
-];
 
 const uz = {
   meta: {
@@ -666,7 +662,7 @@ const en: BaseDict = {
   },
 };
 
-export const DICT: Record<Lang, Dict> = {
+export const DICT: Record<CuratedLang, Dict> = {
   uz,
   ru,
   en,

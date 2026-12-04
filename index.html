@@ -31,7 +31,7 @@
               : "dark";
           }
           var lang = localStorage.getItem("harvest:lang");
-          if (lang !== "uz" && lang !== "ru" && lang !== "en") {
+          if (!/^[a-z]{2,3}(-[A-Z]{2})?$/.test(lang || "")) {
             lang = "uz";
           }
           document.documentElement.dataset.theme = theme;

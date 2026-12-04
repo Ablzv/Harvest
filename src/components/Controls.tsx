@@ -1,4 +1,4 @@
-import { LANGS } from "../lib/i18n";
+import { LANGUAGES } from "../lib/languages";
 import { useSettings } from "../lib/settings";
 
 function SunIcon() {
@@ -30,24 +30,31 @@ function MoonIcon() {
 }
 
 export default function Controls() {
-  const { dict, lang, setLang, theme, toggleTheme } = useSettings();
+  const { dict, lang, setLang, translating, theme, toggleTheme } = useSettings();
   const themeLabel = theme === "dark" ? dict.a11y.themeToLight : dict.a11y.themeToDark;
 
   return (
     <>
-      <div className="lang-switch" role="group" aria-label={dict.a11y.lang}>
-        {LANGS.map((item) => (
-          <button
-            key={item.id}
-            type="button"
-            className="lang-btn"
-            aria-pressed={lang === item.id}
-            title={item.name}
-            onClick={() => setLang(item.id)}
-          >
-            {item.label}
-          </button>
-        ))}
+      <div className={`lang-select${translating ? " is-translating" : ""}`}>
+        <select
+          className="lang-select-input"
+          value={lang}
+          aria-label={dict.a11y.lang}
+          title={dict.a11y.lang}
+          onChange={(event) => setLang(event.target.value)}
+        >
+          {LANGUAGES.map((item) => (
+            <option key={item.code} value={item.code}>
+              {item.name}
+            </option>
+          ))}
+        </select>
+
+        {translating ? (
+          <span className="lang-select-status" aria-hidden="true">
+            …
+          </span>
+        ) : null}
       </div>
 
       <button
